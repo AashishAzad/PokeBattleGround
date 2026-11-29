@@ -19,9 +19,14 @@ class AppConfig {
   static const String _lanHost = '192.168.1.100';
   // ------------------------------------------------------------------------
 
+  // Set at build time: --dart-define=API_BASE_URL=https://xxx.onrender.com
+  // Empty means fall back to the local-dev logic below.
+  static const String _cloudUrl = String.fromEnvironment('API_BASE_URL');
+
   static const int _port = 3000;
 
   static String get apiBaseUrl {
+    if (_cloudUrl.isNotEmpty) return _cloudUrl;
     if (kIsWeb) {
       // Flutter web running in a browser talks to localhost directly.
       return 'http://localhost:$_port';
