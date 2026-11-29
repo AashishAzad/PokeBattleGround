@@ -5,6 +5,7 @@ import { AppService } from './app.service';
 import { AuthModule } from './auth/auth.module';
 import { DatabaseModule } from './database/database.module';
 import { GameScoresModule } from './game-scores/game-scores.module';
+import { HealthController } from './health/health.controller';
 import { HigherOrLowerModule } from './higher-or-lower/higher-or-lower.module';
 import { PokemonModule } from './pokemon/pokemon.module';
 import { RedisModule } from './redis/redis.module';
@@ -27,7 +28,7 @@ import { WhoIsThatPokemonModule } from './who-is-that-pokemon/who-is-that-pokemo
     WhoIsThatPokemonModule,
     AuthModule,
   ],
-  controllers: [AppController],
+  controllers: [AppController, HealthController],
   providers: [AppService],
 })
 export class AppModule {}
