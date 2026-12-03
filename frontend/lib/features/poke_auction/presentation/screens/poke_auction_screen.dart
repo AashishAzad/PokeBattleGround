@@ -329,7 +329,7 @@ class _AuctionBoard extends StatelessWidget {
         opponentName: rival.username,
         onBid: notifier.bid,
         onKeep: notifier.keep,
-        onThrow: notifier.throwToOpponent,
+        onGive: notifier.giveToOpponent,
       ),
     );
     final stage = SingleChildScrollView(

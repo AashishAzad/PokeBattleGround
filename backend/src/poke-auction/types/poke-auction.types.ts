@@ -12,9 +12,9 @@ export const TOTAL_LOTS = TEAM_SIZE * 2;
 export const OPENING_WINDOW_MS = 45000;
 // Every raise resets the bid clock to this.
 export const RAISE_WINDOW_MS = 10000;
-// How long the only player with coins gets to choose Keep or Throw before
-// the lot defaults to Keep.
-export const DECISION_WINDOW_MS = 8000;
+// How long the only player with coins gets to read the clues and choose
+// Keep or Give before the lot defaults to Keep.
+export const DECISION_WINDOW_MS = 45000;
 // How long a revealed Pokémon stays on screen before the next lot opens.
 export const REVEAL_PAUSE_MS = 3200;
 // Shorter pause for lots that are handed out automatically (one team full).
@@ -79,6 +79,8 @@ export interface RevealedPokemon {
 }
 
 export type LotMode = 'bid' | 'decide' | 'auto';
+// 'thrown' is shown to players as "Given"; the wire value stays the same
+// so already-installed clients keep working.
 export type AcquiredHow = 'bid' | 'kept' | 'thrown' | 'auto';
 
 export type MatchPhase =

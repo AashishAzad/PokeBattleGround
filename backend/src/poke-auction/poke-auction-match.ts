@@ -134,7 +134,10 @@ export class PokeAuctionMatch {
     return null;
   }
 
-  /** Keep or Throw, for the only player who can still afford anything. */
+  /**
+   * Keep or Give (sent as 'throw'), for the only player who can still
+   * afford anything.
+   */
   decide(userId: string, choice: 'keep' | 'throw'): string | null {
     const lot = this.lot;
     if (this.phase !== 'bidding' || !lot || lot.mode !== 'decide') {
@@ -234,7 +237,7 @@ export class PokeAuctionMatch {
       );
     } else {
       // Only one player (or nobody) can pay, so bidding is meaningless —
-      // the player with coins (or the turn player) decides Keep or Throw.
+      // the player with coins (or the turn player) decides Keep or Give.
       const deciderIdx: 0 | 1 = canPay(p0) ? 0 : canPay(p1) ? 1 : turnIdx;
       this.lot = this.newLot('decide', turnIdx, 0, null, deciderIdx, 0);
       this.startLotTimer(DECISION_WINDOW_MS, () =>

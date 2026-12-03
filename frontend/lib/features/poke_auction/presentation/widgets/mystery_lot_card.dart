@@ -125,7 +125,7 @@ class _LotHeader extends StatelessWidget {
         ),
         const Spacer(),
         Text(
-          lot.mode == LotMode.bid ? 'MYSTERY POKÉMON' : 'KEEP OR THROW',
+          lot.mode == LotMode.bid ? 'MYSTERY POKÉMON' : 'KEEP OR GIVE',
           style: TextStyle(
             color: Colors.white.withValues(alpha: 0.75),
             fontWeight: FontWeight.w800,
@@ -335,7 +335,7 @@ class _DecisionStatus extends StatelessWidget {
           Expanded(
             child: Text(
               isMe
-                  ? 'Only you have PokéCoins left — keep it for free, or throw it to your rival.'
+                  ? 'Only you have PokéCoins left — keep it for free, or give it to your rival.'
                   : '$decider holds all the PokéCoins and decides who gets this one.',
               style: const TextStyle(
                 color: Colors.white,

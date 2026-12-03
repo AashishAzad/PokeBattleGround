@@ -114,7 +114,7 @@ class PokeAuctionNotifier extends StateNotifier<PokeAuctionState> {
 
   void keep() => _socket.decide(keep: true);
 
-  void throwToOpponent() => _socket.decide(keep: false);
+  void giveToOpponent() => _socket.decide(keep: false);
 
   /// Back to the lobby screen after a finished or aborted match.
   void leaveMatch() {

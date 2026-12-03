@@ -31,8 +31,9 @@ class BattleView extends StatefulWidget {
 }
 
 class _BattleViewState extends State<BattleView> with TickerProviderStateMixin {
-  static const _targetTotalMs = 45000;
-  static const _minStepMs = 420;
+  // Long battles are sped up to fit roughly this long.
+  static const _targetTotalMs = 60000;
+  static const _minStepMs = 650;
 
   late final List<BattleEvent> _log = widget.match.battle!.log;
   late final int _me = math.max(0, widget.match.indexOf(widget.myUserId));
@@ -67,12 +68,12 @@ class _BattleViewState extends State<BattleView> with TickerProviderStateMixin {
   }
 
   int _baseDuration(BattleEvent e) => switch (e.kind) {
-    BattleEventKind.info => 1700,
-    BattleEventKind.sendOut => 1250,
-    BattleEventKind.attack => 1500,
-    BattleEventKind.miss => 1350,
-    BattleEventKind.immune => 1350,
-    BattleEventKind.faint => 1400,
+    BattleEventKind.info => 2200,
+    BattleEventKind.sendOut => 1650,
+    BattleEventKind.attack => 1950,
+    BattleEventKind.miss => 1750,
+    BattleEventKind.immune => 1750,
+    BattleEventKind.faint => 1850,
   };
 
   void _schedule() {

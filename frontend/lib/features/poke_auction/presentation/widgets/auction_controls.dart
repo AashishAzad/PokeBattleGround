@@ -9,7 +9,7 @@ import '../../data/models/auction_models.dart';
 import 'auction_style.dart';
 
 /// The action bar under the lot: +1…+5 coin buttons while bidding, Keep /
-/// Throw when this player is the only one with coins, or a status line
+/// Give when this player is the only one with coins, or a status line
 /// when there's nothing for this player to do.
 class AuctionControls extends StatelessWidget {
   final AuctionLot? lot;
@@ -17,7 +17,7 @@ class AuctionControls extends StatelessWidget {
   final String opponentName;
   final ValueChanged<int> onBid;
   final VoidCallback onKeep;
-  final VoidCallback onThrow;
+  final VoidCallback onGive;
 
   const AuctionControls({
     super.key,
@@ -26,7 +26,7 @@ class AuctionControls extends StatelessWidget {
     required this.opponentName,
     required this.onBid,
     required this.onKeep,
-    required this.onThrow,
+    required this.onGive,
   });
 
   @override
@@ -41,15 +41,15 @@ class AuctionControls extends StatelessWidget {
       );
     } else if (lot.mode == LotMode.decide) {
       child = lot.deciderUserId == me.userId
-          ? _KeepThrow(
+          ? _KeepGive(
               key: const ValueKey('decide'),
               onKeep: onKeep,
-              onThrow: onThrow,
+              onGive: onGive,
             )
           : _StatusLine(
               key: const ValueKey('decide-wait'),
               icon: Icons.gavel_rounded,
-              text: '$opponentName is deciding: keep it or throw it to you…',
+              text: '$opponentName is deciding: keep it or give it to you…',
             );
     } else if (lot.mode == LotMode.bid) {
       child = _BidButtons(
@@ -213,10 +213,10 @@ class _CoinButton extends StatelessWidget {
   }
 }
 
-class _KeepThrow extends StatelessWidget {
+class _KeepGive extends StatelessWidget {
   final VoidCallback onKeep;
-  final VoidCallback onThrow;
-  const _KeepThrow({super.key, required this.onKeep, required this.onThrow});
+  final VoidCallback onGive;
+  const _KeepGive({super.key, required this.onKeep, required this.onGive});
 
   @override
   Widget build(BuildContext context) {
@@ -237,12 +237,12 @@ class _KeepThrow extends StatelessWidget {
         const SizedBox(width: AppSpacing.md),
         Expanded(
           child: GradientButton(
-            label: 'THROW',
-            icon: Icons.sports_handball_rounded,
+            label: 'GIVE',
+            icon: Icons.volunteer_activism_rounded,
             gradient: AppGradients.danger,
             onPressed: () {
               HapticFeedback.mediumImpact();
-              onThrow();
+              onGive();
             },
           ),
         ),

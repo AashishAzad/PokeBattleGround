@@ -31,7 +31,7 @@ class AuctionIntroView extends StatelessWidget {
     ),
     (
       Icons.gavel_rounded,
-      'Out of coins? Your rival gets every call: Keep it, or Throw it to you.',
+      'Out of coins? Your rival gets every call: Keep it, or Give it to you.',
     ),
     (
       Icons.groups_rounded,

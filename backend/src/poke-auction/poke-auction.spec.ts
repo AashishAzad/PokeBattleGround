@@ -304,7 +304,7 @@ describe('PokeAuctionMatch', () => {
     expect(last().lot).toMatchObject({ highestBid: 21, leaderUserId: 'u1' });
   });
 
-  it('switches to Keep/Throw once a player is broke, and finishes with a battle', () => {
+  it('switches to Keep/Give once a player is broke, and finishes with a battle', () => {
     jest.advanceTimersByTime(MATCH_INTRO_MS);
     // Player 2 spends everything on lot 1.
     expect(match.bid('u2', 5)).toBeNull(); // 6

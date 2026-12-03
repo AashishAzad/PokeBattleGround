@@ -93,6 +93,7 @@ class PokeAuctionSocketService {
   void bid(int amount) => _socket?.emit('auction:bid', {'amount': amount});
 
   void decide({required bool keep}) =>
+      // The server still calls "Give" 'throw', so older builds keep working.
       _socket?.emit('auction:decide', {'choice': keep ? 'keep' : 'throw'});
 
   void dispose() {

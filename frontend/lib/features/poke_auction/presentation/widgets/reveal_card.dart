@@ -49,7 +49,7 @@ class _RevealCardState extends State<RevealCard> with TickerProviderStateMixin {
   String get _headline => switch (widget.reveal.how) {
     AcquiredHow.bid => 'SOLD!',
     AcquiredHow.kept => 'KEPT!',
-    AcquiredHow.thrown => 'THROWN!',
+    AcquiredHow.thrown => 'GIFTED!',
     AcquiredHow.auto => 'AUTO-ASSIGNED',
   };
 
@@ -62,8 +62,8 @@ class _RevealCardState extends State<RevealCard> with TickerProviderStateMixin {
       AcquiredHow.kept => '$who kept it — no coins spent',
       AcquiredHow.thrown =>
         widget.winnerIsMe
-            ? 'Your rival threw it to you!'
-            : 'You threw it to ${widget.winnerName}',
+            ? 'Your rival gave it to you!'
+            : 'You gave it to ${widget.winnerName}',
       AcquiredHow.auto =>
         widget.winnerIsMe
             ? "Yours automatically — your rival's team is full"
