@@ -13,6 +13,7 @@ export const gameTypeEnum = pgEnum('game_type', [
   'higher_or_lower',
   'type_clash',
   'who_is_that_pokemon',
+  'poke_auction',
 ]);
 
 export const gameModeEnum = pgEnum('game_mode', ['single', 'multi']);

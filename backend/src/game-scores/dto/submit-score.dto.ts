@@ -7,6 +7,7 @@ export enum GameType {
   HIGHER_OR_LOWER = 'higher_or_lower',
   TYPE_CLASH = 'type_clash',
   WHO_IS_THAT_POKEMON = 'who_is_that_pokemon',
+  POKE_AUCTION = 'poke_auction',
 }
 
 // Mirrors the `game_mode` Postgres enum in schema.ts.

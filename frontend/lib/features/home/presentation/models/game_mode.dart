@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import '../../../../core/constants/pokemon_artwork.dart';
 import '../../../../core/theme/app_gradients.dart';
 import '../../../higher_or_lower/presentation/screens/higher_or_lower_screen.dart';
+import '../../../poke_auction/presentation/screens/poke_auction_screen.dart';
 import '../../../type_clash/presentation/screens/type_clash_screen.dart';
 import '../../../who_is_that_pokemon/presentation/screens/who_is_that_pokemon_screen.dart';
 
@@ -63,5 +64,14 @@ final List<GameMode> gameModes = [
     artworkDexId: PokemonArtwork.mewtwo,
     silhouette: true,
     screenBuilder: (_) => const WhoIsThatPokemonScreen(),
+  ),
+  GameMode(
+    title: 'Poké Auction',
+    tagline: 'Bid blind on mystery Pokémon, then battle 6 vs 6.',
+    tags: const ['2 players', 'Live'],
+    icon: Icons.gavel_rounded,
+    gradient: AppGradients.treasure,
+    artworkDexId: PokemonArtwork.lucario,
+    screenBuilder: (_) => const PokeAuctionScreen(),
   ),
 ];

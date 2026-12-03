@@ -1,7 +1,7 @@
 import { Inject, Injectable, Logger } from '@nestjs/common';
 import Redis from 'ioredis';
 import { REDIS_CLIENT } from '../redis/redis.module';
-import { PokemonSummary } from './types/pokemon-stats.type';
+import { PokemonDetails, PokemonSummary } from './types/pokemon-stats.type';
 
 const POKEAPI_BASE_URL = 'https://pokeapi.co/api/v2';
 
@@ -51,6 +51,67 @@ export class PokemonService {
   async getRandomPokemon(): Promise<PokemonSummary> {
     const randomId = Math.floor(Math.random() * TOTAL_POKEMON_COUNT) + 1;
     return this.getPokemonById(randomId);
+  }
+
+  // Species + battle details for one Pokémon (two PokeAPI calls, cached
+  // together). Only the derived profile is cached, never the raw payloads,
+  // which can be hundreds of KB each.
+  async getPokemonDetails(id: number): Promise<PokemonDetails> {
+    const cacheKey = `pokemon:details:${id}`;
+    const cached = await this.redis.get(cacheKey);
+    if (cached) {
+      return JSON.parse(cached);
+    }
+
+    const [pokemonRes, speciesRes] = await Promise.all([
+      fetch(`${POKEAPI_BASE_URL}/pokemon/${id}`),
+      fetch(`${POKEAPI_BASE_URL}/pokemon-species/${id}`),
+    ]);
+    if (!pokemonRes.ok || !speciesRes.ok) {
+      throw new Error(
+        `PokeAPI details request failed for id ${id}: ${pokemonRes.status}/${speciesRes.status}`,
+      );
+    }
+    const raw = await pokemonRes.json();
+    const species = await speciesRes.json();
+    const english = (entries: any[], key: string): string | null =>
+      entries?.find((e: any) => e.language?.name === 'en')?.[key] ?? null;
+    const romanToInt: Record<string, number> = {
+      i: 1,
+      ii: 2,
+      iii: 3,
+      iv: 4,
+      v: 5,
+      vi: 6,
+      vii: 7,
+      viii: 8,
+      ix: 9,
+    };
+    const genSuffix = String(species.generation?.name ?? '').split('-')[1];
+
+    const summary = this.mapToSummary(raw);
+    const details: PokemonDetails = {
+      ...summary,
+      displayName: english(species.names, 'name') ?? summary.name,
+      generation: romanToInt[genSuffix] ?? 0,
+      color: species.color?.name ?? 'unknown',
+      genus: english(species.genera, 'genus'),
+      isLegendary: Boolean(species.is_legendary),
+      isMythical: Boolean(species.is_mythical),
+      heightM: (raw.height ?? 0) / 10,
+      weightKg: (raw.weight ?? 0) / 10,
+      hasPreEvolution: species.evolves_from_species != null,
+      moveNames: (raw.moves ?? []).map((m: any) => m.move.name),
+    };
+
+    this.redis
+      .set(cacheKey, JSON.stringify(details), 'EX', CACHE_TTL_SECONDS)
+      .catch((err) => {
+        this.logger.warn(
+          `Failed to cache pokemon:details:${id} — ${err.message}`,
+        );
+      });
+    return details;
   }
 
   // Translates PokeAPI's raw, deeply-nested response into our own clean

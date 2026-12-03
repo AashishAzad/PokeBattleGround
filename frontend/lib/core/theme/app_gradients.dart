@@ -60,6 +60,13 @@ abstract final class AppGradients {
     colors: [AppColors.leafGreen, AppColors.leafGreenDeep],
   );
 
+  /// Gold-to-violet "treasure" look for Poké Auction.
+  static const LinearGradient treasure = LinearGradient(
+    begin: Alignment.topLeft,
+    end: Alignment.bottomRight,
+    colors: [AppColors.gold, AppColors.sunsetOrange, AppColors.mysticPurple],
+  );
+
   static const LinearGradient danger = pokeBall;
 
   /// Used for headline/brand text via [ShaderMask].

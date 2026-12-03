@@ -15,6 +15,7 @@ class LeaderboardScreen extends StatelessWidget {
     ('Higher/Lower', 'higher_or_lower'),
     ('Type Clash', 'type_clash'),
     ('Who Is That?', 'who_is_that_pokemon'),
+    ('Poké Auction', 'poke_auction'),
   ];
 
   @override

@@ -7,6 +7,7 @@ import { DatabaseModule } from './database/database.module';
 import { GameScoresModule } from './game-scores/game-scores.module';
 import { HealthController } from './health/health.controller';
 import { HigherOrLowerModule } from './higher-or-lower/higher-or-lower.module';
+import { PokeAuctionModule } from './poke-auction/poke-auction.module';
 import { PokemonModule } from './pokemon/pokemon.module';
 import { RedisModule } from './redis/redis.module';
 import { TypeClashModule } from './type-clash/type-clash.module';
@@ -26,6 +27,7 @@ import { WhoIsThatPokemonModule } from './who-is-that-pokemon/who-is-that-pokemo
     HigherOrLowerModule,
     TypeClashModule,
     WhoIsThatPokemonModule,
+    PokeAuctionModule,
     AuthModule,
   ],
   controllers: [AppController, HealthController],
