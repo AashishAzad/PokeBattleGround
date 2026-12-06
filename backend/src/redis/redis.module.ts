@@ -15,10 +15,18 @@ export const REDIS_CLIENT = Symbol('REDIS_CLIENT');
       inject: [ConfigService],
       useFactory: (config: ConfigService) => {
         const url = config.getOrThrow<string>('REDIS_URL');
+        // Lets staging (and local dev) share the single free Upstash
+        // database with production: with REDIS_KEY_PREFIX=staging: every
+        // key becomes "staging:<key>", so the environments never touch each
+        // other's data. Production leaves it unset. ioredis applies the
+        // prefix to every command, so services keep using plain key names.
+        // (It does not apply to KEYS/SCAN patterns, which the app doesn't use.)
+        const keyPrefix = config.get<string>('REDIS_KEY_PREFIX') || undefined;
         // Upstash requires TLS — ioredis detects this automatically from
         // the `rediss://` scheme in the URL.
         return new Redis(url, {
           maxRetriesPerRequest: 3,
+          keyPrefix,
         });
       },
     },
