@@ -1,8 +1,21 @@
 import { ValidationPipe } from '@nestjs/common';
 import { NestFactory } from '@nestjs/core';
 import { AppModule } from './app.module';
+import { runMigrations } from './database/migrate';
 
 async function bootstrap() {
+  // Bring the database schema up to date before serving any traffic. If a
+  // migration fails, the process exits and Render keeps the previous
+  // version live instead of deploying a broken one. (AppModule's
+  // ConfigModule.forRoot has already loaded .env by this point.)
+  // RUN_MIGRATIONS=false skips this, e.g. to start against a DB you only
+  // want to read.
+  if (process.env.RUN_MIGRATIONS !== 'false') {
+    const databaseUrl = process.env.DATABASE_URL;
+    if (!databaseUrl) throw new Error('DATABASE_URL is not set');
+    await runMigrations(databaseUrl);
+  }
+
   const app = await NestFactory.create(AppModule);
 
   // Global validation: every incoming request body gets checked against
@@ -21,4 +34,8 @@ async function bootstrap() {
 
   await app.listen(process.env.PORT ?? 3000);
 }
-bootstrap();
+
+bootstrap().catch((err) => {
+  console.error('Failed to start the server:', err);
+  process.exit(1);
+});

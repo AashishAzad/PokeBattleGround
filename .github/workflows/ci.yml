@@ -1,0 +1,57 @@
+# Continuous Integration: every pull request, and every push to staging or
+# main, is checked on a fresh GitHub-hosted machine. A red ❌ blocks the
+# merge (once branch protection is on), and Render's "After CI Checks Pass"
+# auto-deploy waits for these jobs before deploying a pushed commit.
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [staging, main]
+
+# A newer push to the same branch/PR cancels the run it makes outdated.
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  backend:
+    name: Backend (lint, test, build)
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: backend
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: backend/package-lock.json
+
+      # `npm ci` installs exactly what package-lock.json says, so CI
+      # builds the same dependency tree every time.
+      - run: npm ci
+      - run: npm run lint
+      - run: npm test
+      - run: npm run build
+
+  frontend:
+    name: Frontend (analyze, test)
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: frontend
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: subosito/flutter-action@v2
+        with:
+          flutter-version: 3.47.8 # keep in step with your local `flutter --version`
+          channel: stable
+          cache: true
+
+      - run: flutter pub get
+      - run: flutter analyze
+      - run: flutter test

@@ -54,7 +54,7 @@ class ApiClient {
 
   /// For endpoints whose JSON response is an array at the TOP level, like
   /// our leaderboard endpoints. Using `get()` for these would throw a
-  /// runtime cast error, since a List can't be cast to Map<String, dynamic>.
+  /// runtime cast error, since a List can't be cast to `Map<String, dynamic>`.
   Future<List<dynamic>> getList(
     String path, {
     Map<String, dynamic>? queryParameters,
